@@ -1,5 +1,19 @@
 # SEC Alpha RAG Engine Documentation
 
+## Quickstart
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install requests scikit-learn joblib pandas numpy mlx-lm pytest
+
+# SEC rejects requests (403) unless the User-Agent names you and gives a contact email
+export SEC_USER_AGENT="Your Name you@example.com"
+
+./execute.sh                        # 1 = rebuild the pipeline, then chat with the local MLX model
+.venv/bin/python -m pytest -q tests # query planner checks, offline
+```
+
+Generation runs `mlx-community/Qwen2.5-3B-Instruct-4bit` on Apple silicon (override with `MLX_MODEL_REPO`). The three `*_10k_financials_2023_2025.csv` files are the extracted FY2023-2025 figures the structured store is checked against.
+
 ## Why This Was Built
 
 This project was built to convert raw SEC 10-K filings into a grounded financial QA system that can answer open-ended questions about Apple, Microsoft, and Tesla. The objective was to move beyond one-off table extraction and implement a full retrieval-augmented workflow that supports both exact financial facts and narrative filing analysis.
